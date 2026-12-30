@@ -53,7 +53,7 @@ internal class AttackCyclopsPatches
     public static bool GetSubAttackableLikeCyclops(bool wasCyclops)
     {
         var currentSub = Player.main.currentSub;
-        if (!currentSub) return wasCyclops;
+        if (!currentSub || currentSub.isBase) return wasCyclops;
 
         if (currentSub.GetComponentInChildren<AttackableLikeCyclops>(true)) return true;
 
